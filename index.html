@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mis cursos de idiomas</title>
+<meta name="description" content="Curso de portugués y curso de chino en una sola página, con lecciones en español que añaden dos tareas automáticas. Se instala como app de escritorio. Se ve cuánto lleva escrito cada tarea, se elige idioma, se abre una lección, se hacen los ejercicios y se marca como hecha. Cabecera con olas blancas sobre azul para portugués y escamas doradas sobre rojo para chino. También: aula de idiomas, temario, cuaderno de lecciones.">
+<meta name="theme-color" content="#1746a8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131c);--ink:light-dark(#161a26,#eef0f6);--soft:light-dark(#5a6072,#a9b0c2);--line:light-dark(#d9dce6,#2c3244);--c:#1746a8;--wash:light-dark(#e9effc,#1a2443);--link:light-dark(#1746a8,#9dbbff);--acc:#ff8a1f;--ok:light-dark(#10703f,#6fdca2);--no:light-dark(#b3261e,#ff9c92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-c=zh]{--c:#b5201a;--wash:light-dark(#fdeeea,#3a1917);--link:light-dark(#a51c16,#ffaaa0);--acc:#f3bd3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+a{color:var(--link)}
+button,.btn{font:inherit;font-weight:500;min-height:44px;padding:9px 16px;border:0;border-radius:10px;cursor:pointer;background:var(--wash);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;text-align:start}
+.btn.go,button.go{background:var(--acc);color:#1b1406}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-c="pt">
+
+<style>
+.top{background:var(--c);color:#fff}
+.bar{max-width:1240px;margin:auto;padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px}
+.bar a{color:#fff;text-decoration:none;font-weight:500;min-height:44px;padding:9px 14px;border-radius:10px}
+.bar a[aria-current]{background:#fff;color:#161a26}
+.bar .g{margin-left:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:300px}
+.say{padding:20px max(5vw,16px) 36px;max-width:640px;justify-self:end;width:100%;align-self:center}
+.say h1{font-size:clamp(40px,7vw,64px);font-weight:800;margin:0 0 8px;line-height:1.05}
+.say p{margin:0 0 18px;max-width:46ch}
+.say .row{display:flex;flex-wrap:wrap;gap:10px}
+.say .btn:not(.go){background:rgba(255,255,255,.16);color:#fff}
+.pic{width:100%;height:100%;display:block}
+body[data-c=pt] .zhp,body[data-c=zh] .ptp{display:none}
+body[data-v=lec] .hero,body[data-v=guia] .hero{display:none}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.say{justify-self:start;padding-bottom:22px}.art{height:130px}.bar .g{margin-left:0}}
+</style>
+<header class="top">
+ <nav class="bar" aria-label="Cursos">
+  <a href="#pt" id="tpt">Portugués</a><a href="#zh" id="tzh">Chino</a><a href="#pt-guia" class="g" id="tg">Guía y temario</a><button id="inst" class="go" hidden></button>
+ </nav>
+ <div class="hero">
+  <div class="say">
+   <h1 id="ht">Português</h1>
+   <p id="hp">De cero a B2 en 180 temas: hablar, trabajar y leer.</p>
+   <div class="row" id="hb"></div>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg class="pic ptp" preserveAspectRatio="xMidYMid slice"><defs><pattern id="ola" width="200" height="92" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 30C33-2 67-2 100 30S167 62 200 30V74C190 84 175 90 160 88C120 84 90 44 50 46C30 47 12 62 0 74Z"/></pattern></defs><rect width="100%" height="100%" fill="#0d2f7a"/><rect width="100%" height="100%" fill="url(#ola)"/></svg>
+   <svg class="pic zhp" preserveAspectRatio="xMidYMid slice"><defs><g id="esc" stroke="#f3bd3c" stroke-width="3" fill="#8f1510"><circle r="38.5"/><circle r="28"/><circle r="18"/><circle r="8" fill="#f3bd3c"/></g><pattern id="mar" width="80" height="40" patternUnits="userSpaceOnUse"><use href="#esc" x="40" y="0"/><use href="#esc" x="0" y="20"/><use href="#esc" x="80" y="20"/><use href="#esc" x="40" y="40"/><use href="#esc" x="0" y="60"/><use href="#esc" x="80" y="60"/><use href="#esc" x="40" y="80"/></pattern></defs><rect width="100%" height="100%" fill="url(#mar)"/></svg>
+  </div>
+ </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 72px}
+#msg{padding:12px 16px;border-radius:10px;background:var(--wash);margin:0 0 20px}
+.sem{display:flex;gap:8px;padding-bottom:10px}
+.sem button{flex:none}.sem button[aria-pressed=true]{background:var(--c);color:#fff}
+#lista h2{font-size:21px;margin:30px 0 6px}
+#lista ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:28px}
+#lista li a{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;gap:8px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+#lista li a:hover b{text-decoration:underline}
+#lista .n{font-weight:700;color:var(--link);font-variant-numeric:tabular-nums}
+#lista b{font-weight:500;display:block;line-height:1.3}
+#lista small,.meta{color:var(--soft);font-size:14px}
+#lista svg{color:var(--ok)}
+.falta{color:var(--soft)}
+</style>
+<main>
+ <p id="msg" role="status">Cargando las lecciones…</p>
+ <section id="vlista">
+  <style>
+  #tareas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:0 0 28px}
+  #tareas a{display:flex;flex-direction:column;padding:16px 18px;border-radius:12px;color:#fff;background:#1746a8;text-decoration:none}
+  #tareas a.zh{background:#b5201a}
+  #tareas b{font-size:20px;line-height:1.2}
+  #tareas p{margin:6px 0 14px}
+  #tareas .lin{height:8px;margin-top:auto;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}
+  #tareas .lin i{display:block;height:100%;background:#fff}
+  #tareas small{margin-top:8px;font-size:14px}
+  </style>
+  <div id="tareas" role="group" aria-label="Tareas automáticas"></div>
+  <div class="sem scroll" id="sem" role="group" aria-label="Bloques del curso"></div>
+  <div id="lista"></div>
+ </section>
+
+<style>
+#vlec,#vguia{max-width:780px;margin:auto}
+.md h1{font-size:clamp(30px,5vw,42px);font-weight:800;margin:.2em 0 .5em}
+.md h2{font-size:24px;font-weight:700;margin:1.7em 0 .5em}
+.md h3{font-size:18px;margin:1.4em 0 .4em}
+.md p,.md li{max-width:70ch;overflow-wrap:break-word}
+.md li{margin:.3em 0}.md ul,.md ol{padding-left:1.4em}
+.md table{border-collapse:collapse;width:100%;font-size:15px}
+.md th{text-align:left;font-weight:500;color:var(--soft);font-size:14px}
+.md th,.md td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.md blockquote{margin:1.2em 0;padding:12px 18px;background:var(--wash);border-radius:10px}
+.md blockquote p{margin:.3em 0}
+.md details{margin:1.2em 0;background:var(--wash);border-radius:10px;padding:4px 18px}
+.md summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;color:var(--link)}
+.md summary::before{content:"+";font-weight:700;width:1.2em}.md details[open]>summary::before{content:"–"}
+.md input[type=checkbox]{width:18px;height:18px;vertical-align:-3px;accent-color:var(--c)}
+.oir{min-height:32px;padding:4px 7px;border-radius:8px;margin-left:8px;color:var(--link);vertical-align:middle}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q p{margin:0 0 10px;font-weight:500}
+.q .op{display:flex;flex-wrap:wrap;gap:8px}
+.q input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 200px}
+.q .res{font-weight:400;margin:10px 0 0}.res.si{color:var(--ok)}.res.no{color:var(--no)}
+.pie{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.pie .f{margin-left:auto}
+</style>
+ <article id="vlec" hidden>
+  <a class="btn" id="volver" href="#pt">Todas las lecciones</a>
+  <p class="meta" id="lm"></p>
+  <div class="md" id="lb"></div>
+  <section id="lq" class="md"></section>
+  <div class="pie"><button id="hecha" class="go">Marcar como hecha</button><a class="btn f" id="ant">Anterior</a><a class="btn" id="sig">Siguiente</a></div>
+ </article>
+
+ <article id="vguia" class="md" hidden>
+  <h1>Aprender portugués desde el español</h1>
+  <p>Ya entiendes gran parte del portugués escrito. Lo que tienes que entrenar es el oído, la pronunciación y unas pocas estructuras que el español no tiene.</p>
+  <h2>Lo que ya tienes a favor</h2>
+  <ul>
+   <li><strong>Español:</strong> casi todo el vocabulario básico, los géneros y la idea de subjuntivo.</li>
+   <li><strong>Francés:</strong> las vocales nasales y las contracciones, como <em>do</em> y <em>ao</em>, que funcionan como <em>du</em> y <em>au</em>.</li>
+   <li><strong>Ruso:</strong> las vocales átonas que se debilitan y sonidos como ж y ш, que en portugués son <em>j</em> y <em>ch</em>.</li>
+   <li><strong>Inglés:</strong> la <em>z</em> sonora y la <em>v</em> distinta de la <em>b</em>.</li>
+  </ul>
+  <h2>Errores típicos de quien habla español</h2>
+  <ul>
+   <li>Pronunciar igual <em>avô</em> (abuelo) y <em>avó</em> (abuela). La vocal cerrada o abierta cambia la palabra.</li>
+   <li>Fiarse de los parecidos: <em>esquisito</em> es «raro», <em>polvo</em> es «pulpo» y <em>borracha</em> es «goma».</li>
+   <li>Usar <em>tenho feito</em> como «he hecho». Para una acción terminada se dice <em>fiz</em>.</li>
+   <li>Separar <em>em o</em> o <em>de a</em>. Se escriben juntos: <em>no</em>, <em>da</em>.</li>
+  </ul>
+  <h2>Cómo usar las lecciones</h2>
+  <p>Cada hora aparecen cuatro temas nuevos, pero no hace falta seguir ese ritmo. El curso tiene 180 temas y cada diez hay un repaso con test.</p>
+  <ol>
+   <li>Sigue los temas en orden, a tu ritmo.</li>
+   <li>Haz los ejercicios antes de abrir las soluciones y termina con «Ponte a prueba».</li>
+   <li>Lee en voz alta todo lo que esté en portugués.</li>
+   <li>No te saltes los repasos: son los temas 10, 20, 30 y así hasta el 180.</li>
+  </ol>
+  <p>Las seis primeras lecciones son cortas y tratan los sonidos. Desde la 7, cada tema es completo: explicación, vocabulario, diálogo, lectura o trabajo y ejercicios. Se enseña portugués de Brasil y se avisa cuando en Portugal cambia algo importante.</p>
+  <h2>Temario por niveles</h2>
+  <div id="tem"></div>
+ </article>
+</main>
+
+<script src="lib/marked.min.js"></script>
+<script src="lib/purify.min.js"></script>
+<script src="datos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const NIV=[
+["A1","1–40","Alfabeto, sonidos y vocales nasales|Saludos y presentaciones|Ser, estar y ficar|Artículos, género y plural|Contracciones (no, na, do, da, ao, pelo)|Números, hora y fechas|Presente de verbos regulares|Ter, ir, fazer, querer, poder|Você, a gente, tu y formas de tratamiento|Familia y posesivos|Comida y restaurante|Preguntas y negación|Rutina diaria|Estar + gerundio|Ciudad, transporte y direcciones"],
+["A2","41–90","Compras y dinero|Casa y vivienda|Futuro con ir + infinitivo|Pretérito perfeito regular|Pretérito perfeito irregular|Pretérito imperfeito|Perfeito frente a imperfeito|Salud y cuerpo|Viajes y alojamiento|Pronombres de objeto y su colocación|Comparativos y superlativos|Gustos y opiniones|Preposiciones y regencia verbal|Teléfono y mensajes|Profesiones y lugar de trabajo|Imperativo e instrucciones|Futuro y condicional|Mais-que-perfeito composto|Perfeito composto (tenho feito)|Correos profesionales|Currículum y perfil profesional"],
+["B1","91–140","Presente de subjuntivo: formas|Presente de subjuntivo: usos|Entrevista de trabajo|Reuniones y agenda|Conectores|Expresiones coloquiales de Brasil|Imperfeito do subjuntivo|Futuro do subjuntivo (quando for, se tiver)|Oraciones condicionales|Infinitivo pessoal|Atención al cliente|Trámites y documentos|Voz pasiva y se|Estilo indirecto|Oraciones de relativo|Negociar y persuadir|Presentaciones con datos|Tecnología y trabajo remoto"],
+["B2","141–180","Falsos amigos avanzados|Verbos con preposición y expresiones fijas|Prensa y artículos de opinión|Informes y resúmenes|Finanzas y economía cotidiana|Cultura y sociedad lusófona|Registro formal e informal|Colocación pronominal formal|Matices de modo y tiempo|Argumentar y contraargumentar|Contratos y lenguaje administrativo|Narrativa y lectura literaria|Portugués de Brasil y de Portugal|Acentos y habla rápida|Humor, ironía y modismos|Vida laboral: caso práctico|Lectura extensa|Repaso final, simulacro de examen y plan para seguir"]];
+$('tem').append(...NIV.flatMap(([n,r,t])=>[el('h3',{textContent:`Nivel ${n} (temas ${r})`}),el('ol',{},...t.split('|').map(x=>el('li',{textContent:x})))]));
+
+const C={pt:{t:'Português',p:'De cero a B2 en 180 temas: hablar, trabajar y leer.',voz:'pt-BR',por:20,gr:g=>`Temas ${g*20-19}–${g*20}`},
+ zh:{t:'中文',p:'De cero a B1 en 180 temas, con caracteres simplificados y pinyin.',voz:'zh-CN',por:20,gr:g=>`Temas ${g*20-19}–${g*20}`}};
+const S={pt:{ult:null,idx:{},done:null},zh:{ult:null,idx:{},done:null}};
+let db=null,c='pt',vista='lista',num=0,grupo={},ans={},cuerpo={},tic=0;
+const id=n=>String(n).padStart(4,'0');
+const msg=t=>{$('msg').textContent=t||'';$('msg').hidden=!t};
+const hecha=(k,n)=>!!(S[k].done?.hechas||{})[id(n)];
+const check='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" role="img" aria-label="Hecha"><path d="M3 11l5 5L17 5"/></svg>';
+
+/* ---------- datos ---------- */
+const subs=new Set();
+function idx(k,g){const key=k+g;if(!db||subs.has(key))return;subs.add(key);
+ db.collection('indice-'+k).where('grupo','==',g).onSnapshot(s=>{S[k].idx[g]=s.docs.map(d=>d.data()).sort((a,b)=>a.n-b.n);if(c===k&&vista==='lista')lista()},fallo)}
+const fallo=()=>msg('No se pueden cargar las lecciones ahora mismo. Vuelve a abrir la página en un momento.');
+async function datos(){
+ const aviso=setTimeout(()=>msg('Está tardando más de lo normal. Las lecciones aparecerán en cuanto responda.'),10000);
+ db=await window.claude?.use?.('db');
+ if(!db){clearTimeout(aviso);return msg('Para ver las lecciones, abre esta página en Claude con tu sesión iniciada.')}
+ for(const k of ['pt','zh']){
+  db.collection('indice-'+k).orderBy('n','desc').limit(1).onSnapshot(s=>{clearTimeout(aviso);msg('');nuevo(k,s.docs[0]?.data()||{n:0});tareas();if(c===k)pinta()},e=>{clearTimeout(aviso);fallo(e)});
+  db.doc('progreso/'+k).onSnapshot(s=>{S[k].done=s.exists?s.data():{};S[k].hay=s.exists;S[k].ok=!s.metadata.fromCache;tareas();if(c===k)marcas()},()=>{});
+ }
+ pinta();
+}
+async function leer(k,n){const key=k+n;if(cuerpo[key])return cuerpo[key];
+ for(let i=0;;i++)try{const s=await db.doc(`leccion-${k}/${id(n)}`).get();if(s.exists)cuerpo[key]=s.data();return cuerpo[key]||null}catch(e){if(i)throw e;await new Promise(r=>setTimeout(r,700+Math.random()*600))}}
+
+/* ---------- portada y lista ---------- */
+function pend(){const u=S[c].ult?.n||0;for(let n=1;n<=u;n++)if(!hecha(c,n))return n;return 0}
+function cabeza(){
+ const u=S[c].ult,b=$('hb');$('ht').textContent=C[c].t;$('ht').lang=C[c].voz;$('hp').textContent=C[c].p;b.replaceChildren();
+ if(!u?.n)return;const p=pend();
+ if(p)b.append(el('a',{className:'btn go',href:`#${c}-${p}`,textContent:(p===1?'Empezar por la lección 1':'Continuar con la lección '+p)}));
+ else b.append(el('span',{textContent:u.n>=FIN?'Has terminado los 180 temas del curso.':'Estás al día. La próxima lección llega en menos de una hora.'}));
+ if(u.n!==p)b.append(el('a',{className:'btn',href:`#${c}-${u.n}`,textContent:'Última: '+u.titulo}));
+}
+function lista(){
+ const u=S[c].ult;if(!u)return;const max=Math.max(1,Math.ceil(u.n/C[c].por)),p=pend();
+ grupo[c]??=Math.min(max,Math.ceil((p||u.n||1)/C[c].por));const g=grupo[c];idx(c,g);
+ $('sem').replaceChildren(...Array.from({length:max},(_,i)=>{const b=el('button',{textContent:C[c].gr(i+1),onclick(){grupo[c]=i+1;lista()}});b.setAttribute('aria-pressed',i+1===g);return b}));
+ const L=S[c].idx[g],box=$('lista');
+ if(!u.n)return box.replaceChildren(el('p',{className:'falta',textContent:'Todavía no hay lecciones. La primera aparecerá aquí en menos de una hora.'}));
+ if(!L)return;
+ const gr=new Map();for(const x of L){const t=x.tema||C[c].gr(g);gr.has(t)||gr.set(t,[]);gr.get(t).push(x)}
+ box.replaceChildren(...[...gr].flatMap(([t,xs])=>[el('h2',{textContent:t}),el('ul',{},...xs.map(x=>{
+  const m=el('span');if(hecha(c,x.n))m.innerHTML=check;
+  return el('li',{},el('a',{href:`#${c}-${x.n}`},el('span',{className:'n',textContent:x.n}),el('span',{},el('b',{textContent:x.titulo}),el('small',{textContent:[x.tipo,x.vuelta&&'vuelta '+x.vuelta].filter(Boolean).join(', ')})),m))}))]));
+}
+
+/* ---------- lección ---------- */
+const alt='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 5.5h3L8 2v12L4 10.500H1z"/><path d="M10.500 5a4 4 0 010 6M12.500 3a7 7 0 010 10" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>';
+let voces=[];const sy=window.speechSynthesis,cargaV=()=>{try{voces=sy?.getVoices()||[]}catch{}};cargaV();try{sy?.addEventListener('voiceschanged',()=>{cargaV();if(vista==='lec')sonido($('lb'))})}catch{}
+function di(t){try{sy.cancel();const u=new SpeechSynthesisUtterance(t),v=C[c].voz;u.lang=v;u.voice=voces.find(x=>x.lang.replace('_','-')===v)||voces.find(x=>x.lang.startsWith(v.slice(0,2)))||null;u.rate=.85;sy.speak(u)}catch{}}
+function sonido(box){
+ if(!voces.some(v=>v.lang.startsWith(C[c].voz.slice(0,2))))return;
+ for(const t of box.querySelectorAll('table')){if(t.dataset.o)continue;t.dataset.o=1;
+  const cols=[...t.rows[0].cells].map(h=>/^(portugu[eé]s|caracter|chino|frase)/i.test(h.textContent.trim()));
+  for(const r of [...t.rows].slice(1))[...r.cells].forEach((d,i)=>{let x=d.textContent.trim();if(!cols[i]||!x)return;
+   if(c==='zh'){x=(x.match(/[\u3400-\u9fff，。？！、0-9]+/g)||[]).join('，');if(!/[\u3400-\u9fff]/.test(x))return}
+   const b=el('button',{className:'oir',onclick:()=>di(x)});b.innerHTML=alt;b.setAttribute('aria-label','Escuchar '+x);d.append(b)})}
+}
+function md(box,t){
+ t=String(t||'');
+ if(!window.marked||!window.DOMPurify){box.replaceChildren(el('div',{textContent:t,style:'white-space:pre-wrap'}));return}
+ box.innerHTML=DOMPurify.sanitize(marked.parse(t),{FORBID_TAGS:['style','form','textarea','select','button','img','iframe'],FORBID_ATTR:['style','id','class']});
+ for(const i of box.querySelectorAll('input'))i.type==='checkbox'?i.disabled=false:i.remove();
+ for(const a of box.querySelectorAll('a'))if(!/^https:\/\//.test(a.getAttribute('href')||''))a.replaceWith(...a.childNodes);
+ for(const x of box.querySelectorAll('table')){const w=el('div',{className:'scroll'});x.replaceWith(w);w.append(x)}
+ for(const li of [...box.querySelectorAll('ul>li')]){
+  const h=li.firstChild;if(!h||!/^\s*Ver soluciones/i.test(h.textContent))continue;
+  const s=el('summary',{textContent:h.textContent.trim().split('\n')[0]}),d=el('details',{},s);h.remove();d.append(...li.childNodes);
+  const ul=li.parentElement;if(ul.children.length===1)ul.replaceWith(d);else li.replaceChildren(d)}
+ sonido(box);
+}
+const norma=s=>String(s).toLowerCase().trim().replace(/[.,;:!?¡¿"«»“”…。，？！]/g,'').replace(/[’`]/g,"'").replace(/\s+/g,' ');
+function test(q){
+ const box=$('lq');box.replaceChildren();if(!Array.isArray(q)||!q.length)return;
+ box.append(el('h2',{textContent:'Ponte a prueba'}),...q.map((x,i)=>{
+  const res=el('p',{className:'res',hidden:true}),w=el('div',{className:'q'},el('p',{textContent:`${i+1}. ${x.p}`}));res.setAttribute('role','status');
+  const di2=(ok,buena)=>{res.hidden=false;res.className='res '+(ok?'si':'no');res.textContent=(ok?'Correcto. ':`No es eso. La respuesta es: ${buena}. `)+(x.e||'')};
+  if(Array.isArray(x.o)){const ver=j=>{ans[i]=j;di2(j===x.r,x.o[x.r])};
+   w.append(el('div',{className:'op'},...x.o.map((o,j)=>el('button',{textContent:o,onclick:()=>ver(j)}))),res);if(ans[i]!=null)ver(ans[i])}
+  else{const r=[].concat(x.r),inp=el('input',{id:'q'+i,autocomplete:'off',spellcheck:false,oninput(){ans[i]=inp.value}});inp.setAttribute('aria-label','Respuesta '+(i+1));inp.value=ans[i]||'';
+   const f=el('form',{className:'op',onsubmit(e){e.preventDefault();if(inp.value.trim())di2(r.some(y=>norma(y)===norma(inp.value)),r[0])}},inp,el('button',{textContent:'Comprobar'}));w.append(f,res)}
+  return w}));
+}
+async function leccion(){
+ const k=c,n=num,t=++tic;$('volver').href='#'+k;$('lb').replaceChildren();$('lq').replaceChildren();$('lm').textContent='Abriendo la lección…';pie();
+ if(!db)return;let d;
+ try{d=await leer(k,n)}catch{if(t===tic)$('lm').textContent='No se ha podido abrir la lección. Prueba otra vez en un momento.';return}
+ if(t!==tic)return;if(!d){$('lm').textContent='Esta lección todavía no existe.';return}
+ $('lm').textContent=[`Lección ${n}`,d.semana&&`semana ${d.semana}`,d.tipo,d.vuelta&&`vuelta ${d.vuelta} de 4`].filter(Boolean).join(', ');
+ md($('lb'),/^\s*# /.test(d.md)?d.md:`# ${d.titulo}\n\n${d.md}`);test(d.quiz);
+}
+function pie(){const u=S[c].ult?.n||0;$('ant').hidden=num<2;$('sig').hidden=num>=u;$('ant').href=`#${c}-${num-1}`;$('sig').href=`#${c}-${num+1}`;
+ const h=hecha(c,num),b=$('hecha');b.textContent=h?'Hecha. Desmarcar':'Marcar como hecha';b.className=h?'':'go';b.disabled=!S[c].ok}
+let guardando=false;
+$('hecha').onclick=async()=>{if(guardando)return;guardando=true;const k=c,v=!hecha(c,num),dat={hechas:{[id(num)]:v}},r=db.doc('progreso/'+k);
+ try{await(S[k].hay?r.update(dat):r.set(dat));msg('')}catch{msg('No se ha podido guardar. Prueba otra vez.')}guardando=false};
+
+/* ---------- vistas ---------- */
+function marcas(){cabeza();if(vista==='lista')lista();if(vista==='lec')pie()}
+function pinta(){marcas();if(vista==='lec'&&!$('lb').firstChild)leccion()}
+function ruta(){
+ const m=/^#(pt|zh)(?:-(guia|\d+))?$/.exec(location.hash)||[,'pt'];c=m[1];const v=!m[2]?'lista':m[2]==='guia'?'guia':'lec',n=+m[2]||0;
+ if(v==='lec'&&n!==num)ans={};vista=v;num=n;
+ document.body.dataset.c=c;document.body.dataset.v=v;$('vlista').hidden=v!=='lista';$('vlec').hidden=v!=='lec';$('vguia').hidden=v!=='guia';
+ for(const k of ['pt','zh'])k===c&&v!=='guia'?$('t'+k).setAttribute('aria-current','page'):$('t'+k).removeAttribute('aria-current');
+ v==='guia'?$('tg').setAttribute('aria-current','page'):$('tg').removeAttribute('aria-current');
+ $('sem').replaceChildren();$('lista').replaceChildren();marcas();if(v==='lec')leccion();scrollTo(0,0);
+}
+addEventListener('hashchange',ruta);
+const hot=window.claude?.hot;try{hot?.snapshot(()=>({ans,num}));hot?.ready?.(d=>{if(d?.ans&&d.num===num){ans=d.ans;if(vista==='lec')leccion()}})}catch{}
+
+/* ---------- tareas automáticas y app de escritorio ---------- */
+const FIN=180,NOM={pt:'Portugués',zh:'Chino'},lote={};let app=null;
+function tareas(){
+ $('tareas').replaceChildren(...['pt','zh'].map(k=>{
+  const u=S[k].ult,n=u?.n||0,h=Object.values(S[k].done?.hechas||{}).filter(Boolean).length,i=el('i');i.style.width=Math.min(100,n/FIN*100)+'%';
+  return el('a',{href:'#'+k,className:k},el('b',{textContent:NOM[k]}),
+   el('p',{textContent:!u?'Mirando por dónde va…':n>=FIN?'Curso completo. La tarea ya ha escrito los 180 temas.':`Lleva ${n} de 180 temas. Cada hora, a y 30, añade cuatro más.`}),
+   el('div',{className:'lin'},i),el('small',{textContent:h===1?'Has hecho 1 tema':`Has hecho ${h} temas`}))}));
+}
+/* Agrupa en un solo aviso los temas de una misma tanda: espera cuatro minutos sin novedades. */
+function nuevo(k,u){
+ const a=S[k].ult;S[k].ult=u;if(!a?.n||u.n<=a.n)return;
+ const l=lote[k]??={de:a.n};clearTimeout(l.t);
+ l.t=setTimeout(async()=>{delete lote[k];const m=u.n-l.de;
+  try{if(await app?.permissions.state('notifications')==='granted')await app.notification.show({body:`${NOM[k]}: ${m===1?'1 tema nuevo':m+' temas nuevos'}. El último es el ${u.n}, «${u.titulo}».`})}catch{}},240000);
+}
+function icono(){
+ const v=el('canvas',{width:256,height:256}),x=v.getContext('2d');
+ x.fillStyle='#1746a8';x.fillRect(0,0,256,256);x.fillStyle='#b5201a';x.beginPath();x.moveTo(256,0);x.lineTo(256,256);x.lineTo(0,256);x.fill();
+ x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.font='800 104px Rubik,system-ui,sans-serif';x.fillText('ã',82,74);
+ x.fillStyle='#f3bd3c';x.font='700 100px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';x.fillText('中',178,182);
+ return v.toDataURL('image/png');
+}
+async function escritorio(){
+ const d=await window.claude?.use?.('desktop'),b=$('inst');if(!d)return;
+ if(!d.notification){
+  const pon=s=>{if(s==='opened'||s==='cancelled')return;if(s==='failed')return msg('No se ha podido instalar o abrir la app. Prueba otra vez.');
+   const ab=s==='installed'&&d.install.open;b.hidden=!(ab||s==='available');b.textContent=ab?'Abrir la app':'Instalar como app';
+   b.onclick=()=>d.install[ab?'open':'request']().then(pon,()=>pon('failed'))};
+  return pon(await d.install?.state());
+ }
+ app=d;d.app.dock.setIcon(icono()).catch(()=>{});
+ const avisos=async(q=3)=>{const s=await d.permissions.state('notifications');
+  if(s==='unavailable'&&q)setTimeout(()=>avisos(q-1).catch(()=>{}),4000);
+  b.hidden=s!=='prompt'&&s!=='denied';b.textContent='Avisarme de temas nuevos';
+  b.onclick=()=>(s==='denied'?d.permissions.manage():d.permissions.request(['notifications'])).then(()=>avisos(0)).catch(()=>msg('No se han podido activar los avisos.'))};
+ await avisos();
+}
+tareas();ruta();datos().catch(fallo);escritorio().catch(()=>{});
+}
+</script>
+</body>
+</html>

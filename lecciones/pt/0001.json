@@ -1,0 +1,72 @@
+{
+ "n": 1,
+ "grupo": 1,
+ "titulo": "Las primeras palabras y sus sonidos",
+ "tema": "Unidad 1. Alfabeto, sonidos y vocales nasales",
+ "tipo": "Vocabulario",
+ "semana": 1,
+ "vuelta": 1,
+ "md": "# Las primeras palabras y sus sonidos\n\nAl terminar sabrás leer en voz alta 16 palabras muy frecuentes y reconocer los sonidos que el español no tiene.\n\n## Tres ideas antes de empezar\n\n1. **La tilde de la ã no es la de la ñ.** Indica que la vocal es nasal: el aire sale por la boca y por la nariz a la vez. La ves en *não*, *mãe* o *irmã*.\n2. **M y N al final de sílaba casi no se pronuncian.** Solo hacen nasal la vocal anterior: en *sim* no cierras los labios al final.\n3. **La O y la E finales sin acento se debilitan.** Suenan casi como «u» e «i»: *carro* termina en «u» y *noite*, en «i».\n\n> Si hablas ruso, ya conoces la idea: las vocales sin acento cambian de sonido. Y si recuerdas el francés *bon* o *pain*, ya sabes hacer vocales nasales.\n\n## Vocabulario\n\nLa columna «Suena como» es una aproximación. La virgulilla (~) marca una vocal nasal, la «j» es suave, como una «h» inglesa, y la «z» vibra, como la з rusa.\n\n| Portugués | Suena como | Español |\n| --- | --- | --- |\n| não | nã-u | no |\n| sim | sĩ | sí |\n| bom | bõ | bueno |\n| bem | bẽi | bien |\n| pão | pã-u | pan |\n| mãe | mã-i | madre |\n| irmão | ir-mã-u | hermano |\n| irmã | ir-mã | hermana |\n| manhã | ma-ñã | mañana |\n| casa | cá-za | casa |\n| rua | jú-a | calle |\n| carro | cá-ju | coche |\n| filho | fí-llu | hijo |\n| cidade | si-dá-dyi | ciudad |\n| noite | nói-chi | noche |\n| rato | já-tu | ratón |\n\n**Falso amigo:** *rato* es el animal. «Un rato» se dice *um tempinho* o *um pouco*.\n\n## Las letras que cambian respecto al español\n\n| Letra | Cómo suena en Brasil | Ejemplo |\n| --- | --- | --- |\n| **lh** | Como la «ll» de quien distingue *calló* y *cayó*; parecida a la ль rusa | filho |\n| **nh** | Como la «ñ», más suave | manhã |\n| **ch**, y a menudo **x** | Como «sh» en inglés o ш en ruso | chave (llave), xícara (taza) |\n| **j**, y **g** ante e, i | Como la ж rusa o la «j» francesa | hoje (hoy), gente |\n| **s** entre vocales | «z» vibrante, como la з rusa | casa |\n| **r** inicial y **rr** | «j» suave, como la «h» inglesa | rua, carro |\n| **ti, te** final | «chi» | noite |\n| **di, de** final | «dyi», como en *jeans* | cidade |\n| **v** | Distinta de la «b»: los dientes tocan el labio | vinho (vino) |\n\n**En Portugal** es distinto: *noite* y *cidade* no llevan «chi» ni «dyi», y las vocales sin acento casi desaparecen.\n\n## Abierta o cerrada: una vocal cambia la palabra\n\n- **avó**, con la o abierta, es «abuela».\n- **avô**, con la o cerrada, es «abuelo».\n\nEl acento agudo (´) marca una vocal abierta. El circunflejo (^), una cerrada.\n\n## Frases para leer en voz alta\n\n| Portugués | Español |\n| --- | --- |\n| Não, obrigado. | No, gracias. (si eres hombre) |\n| Não, obrigada. | No, gracias. (si eres mujer) |\n| Sim, tudo bem. | Sí, todo bien. |\n| O pão é muito bom. | El pan está muy bueno. |\n| Minha mãe tem um carro. | Mi madre tiene un coche. |\n| Meu irmão mora na cidade. | Mi hermano vive en la ciudad. |\n\nFíjate en *muito*: se escribe sin nasal, pero se pronuncia nasal, como «mũi-tu».\n\n## Ejercicios\n\n1. Lee en voz alta: *pão, mãe, não, irmã, bem*. Tápate la nariz: si el sonido cambia, lo estás haciendo bien.\n2. ¿Qué letra o grupo suena como la ж rusa? *hoje, chave, gente, casa*\n3. Escribe en portugués: a) hermana b) calle c) noche d) hijo e) ciudad\n4. Traduce: *Minha irmã mora na cidade.* / *O carro é muito bom.*\n5. Di tres frases sobre tu familia usando *meu* o *minha* y *mora na cidade*.\n\n- Ver soluciones\n  1. Con la nariz tapada, la vocal nasal suena bloqueada.\n  2. La *j* de *hoje* y la *g* de *gente*.\n  3. a) irmã b) rua c) noite d) filho e) cidade\n  4. Mi hermana vive en la ciudad. / El coche es muy bueno.\n  5. Modelo: *Minha mãe mora na cidade. Meu irmão mora na cidade. Minha avó não mora na cidade.*\n",
+ "quiz": [
+  {
+   "e": "La «te» final suena «chi».",
+   "o": [
+    "Con «te», como en español",
+    "Con «chi»",
+    "Con «t» seca"
+   ],
+   "p": "¿Cómo termina «noite» en la pronunciación más común de Brasil?",
+   "r": 1
+  },
+  {
+   "e": "«Un rato» es «um tempinho».",
+   "o": [
+    "Un momento",
+    "Ratón",
+    "Raro"
+   ],
+   "p": "¿Qué significa «rato»?",
+   "r": 1
+  },
+  {
+   "e": "La o abierta es la abuela; «avô», con o cerrada, es el abuelo.",
+   "o": [
+    "El abuelo",
+    "La abuela"
+   ],
+   "p": "¿Quién es «avó», con acento agudo?",
+   "r": 1
+  },
+  {
+   "e": "Lo mismo pasa con la «rr» de «carro».",
+   "o": [
+    "Como la «rr» española",
+    "Como una «j» suave",
+    "No se pronuncia"
+   ],
+   "p": "¿Cómo suena la r de «rua»?",
+   "r": 1
+  },
+  {
+   "e": "No olvides la tilde de nasalidad sobre la a.",
+   "p": "Escribe «pan» en portugués.",
+   "r": [
+    "pão"
+   ]
+  },
+  {
+   "e": "«nh» equivale a la «ñ».",
+   "p": "Escribe «mañana» en portugués.",
+   "r": [
+    "manhã"
+   ]
+  },
+  {
+   "e": "Un hombre dice «obrigado».",
+   "p": "Una mujer dice «no, gracias». Escríbelo.",
+   "r": [
+    "não, obrigada"
+   ]
+  }
+ ]
+}
