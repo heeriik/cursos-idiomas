@@ -1,7 +1,7 @@
 /* Da a index.html, fuera de Claude, lo mismo que tiene dentro:
    - las lecciones salen de los archivos JSON de lecciones/
    - las lecciones hechas se guardan en este navegador (localStorage)
-   - el botón de instalar usa la instalación del propio navegador */
+   - el botón de instalar usa la instalación del navegador o explica los pasos */
 {
 const indices={},oyentes={pt:[],zh:[]};
 const pide=async u=>{const r=await fetch(u);if(!r.ok)throw Object.assign(new Error(u+': '+r.status),{estado:r.status});return r.json()};
@@ -29,9 +29,23 @@ let ultima=Date.now();
 addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()-ultima<600000)return;ultima=Date.now();
  for(const k of ['pt','zh'])indice(k,true).then(L=>oyentes[k].forEach(o=>o(L))).catch(()=>{})});
 
-let aviso;const instalable=new Promise(r=>addEventListener('beforeinstallprompt',e=>{e.preventDefault();aviso=e;r()}));
-const escritorio=async()=>{await instalable;return{install:{state:async()=>'available',
- request:async()=>{await aviso.prompt();const {outcome}=await aviso.userChoice;return outcome==='accepted'?'unavailable':'cancelled'}}}};
+/* Instalar: usa la ventana del navegador si la ofrece; si no, explica los pasos para ese aparato. */
+let aviso;addEventListener('beforeinstallprompt',e=>{e.preventDefault();aviso=e});
+const pasos=()=>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+ if(ios)return['Pulsa el botón Compartir: un cuadrado con una flecha hacia arriba.','Baja por la lista y pulsa «Añadir a pantalla de inicio».','Pulsa «Añadir». La app aparecerá con tus otras apps.'];
+ if(/Android/.test(u))return['Abre el menú del navegador: los tres puntos.','Pulsa «Instalar» o «Añadir a pantalla de inicio».','Confirma. La app aparecerá con tus otras apps.'];
+ if(/Macintosh/.test(u)&&/Safari/.test(u)&&!/Chrome|Chromium|Edg/.test(u))return['Arriba, en la barra de menús, abre «Archivo».','Elige «Añadir al Dock».','Pulsa «Añadir».'];
+ if(/Firefox/.test(u))return['Abre esta misma página en Chrome o en Edge.','Pulsa otra vez «Instalar».','Si prefieres seguir en Firefox, guárdala en favoritos: funciona igual.'];
+ return['Abre el menú del navegador: los tres puntos, arriba a la derecha.','Busca «Instalar» o «Instalar esta página como aplicación».','Si no aparece, guarda la página en favoritos: funciona igual.']};
+const explica=()=>{const d=document.createElement('dialog'),h=document.createElement('h2'),o=document.createElement('ol'),b=document.createElement('button');
+ d.style.cssText='max-width:min(440px,calc(100vw - 32px));border:0;border-radius:14px;padding:22px 24px;background:var(--bg);color:var(--ink)';
+ h.textContent='Cómo instalar la app';h.id='instalar-titulo';h.style.margin='0';d.setAttribute('aria-labelledby',h.id);o.style.paddingLeft='1.3em';
+ for(const p of pasos()){const l=document.createElement('li');l.textContent=p;l.style.margin='8px 0';o.append(l)}
+ b.textContent='Entendido';b.className='go';b.onclick=()=>d.close();d.onclose=()=>d.remove();d.append(h,o,b);document.body.append(d);d.showModal()};
+const instalada=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const escritorio=async()=>instalada()?null:{install:{state:async()=>'available',
+ request:async()=>{if(!aviso){explica();return'cancelled'}
+  const a=aviso;aviso=null;a.prompt();const{outcome}=await a.userChoice;return outcome==='accepted'?'unavailable':'cancelled'}}};
 
 window.claude??={use:async n=>n==='db'?{collection:coleccion,doc:documento}:n==='desktop'?escritorio():null};
 navigator.serviceWorker?.register('sw.js').catch(()=>{});

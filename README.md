@@ -1,35 +1,36 @@
 # Mis cursos de idiomas
 
-Portugués y chino desde cero, explicados en español. Cada curso tiene 180 temas con vocabulario, diálogos, ejercicios con las soluciones ocultas y, salvo en los 28 primeros de chino, un test que se corrige solo.
+Aprende **portugués** o **chino** desde cero, con explicaciones en español. Es gratis y no hay que registrarse.
 
-| Curso | Nivel final | Temas |
-|---|---|---|
-| Portugués de Brasil | B2 | 180, se añaden de cuatro en cuatro |
-| Chino (caracteres simplificados y pinyin) | B1 | 180, completo |
+## [Abrir la app](https://heeriik.github.io/cursos-idiomas/)
 
-## Usar la app
+1. Abre el enlace en el móvil o en el ordenador.
+2. Elige **Portugués** o **Chino**, arriba.
+3. Pulsa el botón naranja para empezar por la lección 1.
+4. Cuando termines una lección, pulsa **Marcar como hecha**. Así la app sabe por dónde vas.
 
-Es una web estática, sin servidor ni compilación. En GitHub Pages: **Settings > Pages > Deploy from a branch > `main` / `(root)`**.
+Si quieres tenerla como una app más, pulsa **Instalar** y sigue los pasos. No es obligatorio.
 
-En Chrome y Edge aparece el botón «Instalar como app». En iPhone: Compartir > Añadir a pantalla de inicio.
+## Preguntas frecuentes
 
-Los temas que marcas como hechos se guardan solo en tu navegador, y los que ya has abierto se pueden leer sin conexión.
+**¿Qué voy a aprender?** Portugués de Brasil hasta el nivel B2 y chino, con caracteres simplificados y pinyin, hasta el B1. Son 180 temas por curso; los de portugués se están terminando de añadir.
 
-Para probarla en tu ordenador:
+**¿Funciona sin internet?** Sí, con las lecciones que ya hayas abierto antes.
 
-```sh
-python3 -m http.server 8000
-```
+**¿Se guarda lo que llevo hecho?** Sí, en el aparato y el navegador que uses. Si cambias de móvil o borras los datos del navegador, empieza de cero.
 
-Después abre <http://localhost:8000>. Abrir `index.html` con doble clic no funciona, porque el navegador no deja leer las lecciones así.
+**¿Puede haber errores?** Sí. Las lecciones las escribe Claude, una inteligencia artificial.
 
-## Cómo está hecha
+<details>
+<summary>Para quien quiera tocar el código</summary>
+
+Es una web estática, sin compilación. Para probarla en local: `python3 -m http.server 8000` y abrir <http://localhost:8000>.
 
 - `index.html`: la página.
-- `datos.js`: lee las lecciones y guarda el progreso.
+- `datos.js`: lee las lecciones, guarda el progreso y ayuda a instalar.
 - `lecciones/pt` y `lecciones/zh`: un JSON por tema y un `indice.json` por curso.
 - `sw.js` y `manifest.webmanifest`: instalación y uso sin conexión.
-- `herramientas/importar.py`: añade los temas nuevos y rehace el índice, sin tocar los que ya existen.
+- `herramientas/importar.py`: añade temas nuevos y rehace el índice.
 - `lib/`: [marked](https://github.com/markedjs/marked) y [DOMPurify](https://github.com/cure53/DOMPurify), con sus licencias.
 
-Las lecciones las escribe Claude y pueden tener errores.
+</details>

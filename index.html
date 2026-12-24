@@ -293,7 +293,7 @@ function tareas(){
  $('tareas').replaceChildren(...['pt','zh'].map(k=>{
   const u=S[k].ult,n=u?.n||0,h=Object.values(S[k].done?.hechas||{}).filter(Boolean).length,i=el('i');i.style.width=Math.min(100,n/FIN*100)+'%';
   return el('a',{href:'#'+k,className:k},el('b',{textContent:NOM[k]}),
-   el('p',{textContent:!u?'Mirando por dónde va…':n>=FIN?'Curso completo. La tarea ya ha escrito los 180 temas.':`Lleva ${n} de 180 temas. Cada hora, a y 30, añade cuatro más.`}),
+   el('p',{textContent:!u?'Mirando por dónde va…':n>=FIN?'Curso completo: 180 temas.':`Ya hay ${n} de 180 temas. Se añaden más cada hora.`}),
    el('div',{className:'lin'},i),el('small',{textContent:h===1?'Has hecho 1 tema':`Has hecho ${h} temas`}))}));
 }
 /* Agrupa en un solo aviso los temas de una misma tanda: espera cuatro minutos sin novedades. */
@@ -314,7 +314,7 @@ async function escritorio(){
  const d=await window.claude?.use?.('desktop'),b=$('inst');if(!d)return;
  if(!d.notification){
   const pon=s=>{if(s==='opened'||s==='cancelled')return;if(s==='failed')return msg('No se ha podido instalar o abrir la app. Prueba otra vez.');
-   const ab=s==='installed'&&d.install.open;b.hidden=!(ab||s==='available');b.textContent=ab?'Abrir la app':'Instalar como app';
+   const ab=s==='installed'&&d.install.open;b.hidden=!(ab||s==='available');b.textContent=ab?'Abrir la app':'Instalar';
    b.onclick=()=>d.install[ab?'open':'request']().then(pon,()=>pon('failed'))};
   return pon(await d.install?.state());
  }
