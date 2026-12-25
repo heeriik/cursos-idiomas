@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis cursos de idiomas</title>
-<meta name="description" content="Curso de portugués y curso de chino en una sola página, con lecciones en español que añaden dos tareas automáticas. Se instala como app de escritorio. Se ve cuánto lleva escrito cada tarea, se elige idioma, se abre una lección, se hacen los ejercicios y se marca como hecha. Cabecera con olas blancas sobre azul para portugués y escamas doradas sobre rojo para chino. También: aula de idiomas, temario, cuaderno de lecciones.">
+<meta name="description" content="Curso de portugués y curso de chino en una sola página, con 180 lecciones en español cada uno. Se instala como app. Se elige idioma, se abre una lección, se hacen los ejercicios y se marca como hecha. Cabecera con olas blancas sobre azul para portugués y escamas doradas sobre rojo para chino. También: aula de idiomas, temario, cuaderno de lecciones.">
 <meta name="theme-color" content="#1746a8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconos/icono-192.png">
@@ -91,7 +91,7 @@ main{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 72px}
   #tareas .lin i{display:block;height:100%;background:#fff}
   #tareas small{margin-top:8px;font-size:14px}
   </style>
-  <div id="tareas" role="group" aria-label="Tareas automáticas"></div>
+  <div id="tareas" role="group" aria-label="Cursos"></div>
   <div class="sem scroll" id="sem" role="group" aria-label="Bloques del curso"></div>
   <div id="lista"></div>
  </section>
@@ -147,7 +147,7 @@ main{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 72px}
    <li>Separar <em>em o</em> o <em>de a</em>. Se escriben juntos: <em>no</em>, <em>da</em>.</li>
   </ul>
   <h2>Cómo usar las lecciones</h2>
-  <p>Cada hora aparecen cuatro temas nuevos, pero no hace falta seguir ese ritmo. El curso tiene 180 temas y cada diez hay un repaso con test.</p>
+  <p>El curso está completo: tiene 180 temas y cada diez hay un repaso con test.</p>
   <ol>
    <li>Sigue los temas en orden, a tu ritmo.</li>
    <li>Haz los ejercicios antes de abrir las soluciones y termina con «Ponte a prueba».</li>
@@ -206,7 +206,7 @@ function cabeza(){
  const u=S[c].ult,b=$('hb');$('ht').textContent=C[c].t;$('ht').lang=C[c].voz;$('hp').textContent=C[c].p;b.replaceChildren();
  if(!u?.n)return;const p=pend();
  if(p)b.append(el('a',{className:'btn go',href:`#${c}-${p}`,textContent:(p===1?'Empezar por la lección 1':'Continuar con la lección '+p)}));
- else b.append(el('span',{textContent:u.n>=FIN?'Has terminado los 180 temas del curso.':'Estás al día. La próxima lección llega en menos de una hora.'}));
+ else b.append(el('span',{textContent:u.n>=FIN?'Has terminado los 180 temas del curso.':'Has hecho todos los temas disponibles.'}));
  if(u.n!==p)b.append(el('a',{className:'btn',href:`#${c}-${u.n}`,textContent:'Última: '+u.titulo}));
 }
 function lista(){
@@ -214,7 +214,7 @@ function lista(){
  grupo[c]??=Math.min(max,Math.ceil((p||u.n||1)/C[c].por));const g=grupo[c];idx(c,g);
  $('sem').replaceChildren(...Array.from({length:max},(_,i)=>{const b=el('button',{textContent:C[c].gr(i+1),onclick(){grupo[c]=i+1;lista()}});b.setAttribute('aria-pressed',i+1===g);return b}));
  const L=S[c].idx[g],box=$('lista');
- if(!u.n)return box.replaceChildren(el('p',{className:'falta',textContent:'Todavía no hay lecciones. La primera aparecerá aquí en menos de una hora.'}));
+ if(!u.n)return box.replaceChildren(el('p',{className:'falta',textContent:'Todavía no hay lecciones.'}));
  if(!L)return;
  const gr=new Map();for(const x of L){const t=x.tema||C[c].gr(g);gr.has(t)||gr.set(t,[]);gr.get(t).push(x)}
  box.replaceChildren(...[...gr].flatMap(([t,xs])=>[el('h2',{textContent:t}),el('ul',{},...xs.map(x=>{
@@ -293,7 +293,7 @@ function tareas(){
  $('tareas').replaceChildren(...['pt','zh'].map(k=>{
   const u=S[k].ult,n=u?.n||0,h=Object.values(S[k].done?.hechas||{}).filter(Boolean).length,i=el('i');i.style.width=Math.min(100,n/FIN*100)+'%';
   return el('a',{href:'#'+k,className:k},el('b',{textContent:NOM[k]}),
-   el('p',{textContent:!u?'Mirando por dónde va…':n>=FIN?'Curso completo: 180 temas.':`Ya hay ${n} de 180 temas. Se añaden más cada hora.`}),
+   el('p',{textContent:!u?'Mirando por dónde va…':n>=FIN?'Curso completo: 180 temas.':`Ya hay ${n} de 180 temas.`}),
    el('div',{className:'lin'},i),el('small',{textContent:h===1?'Has hecho 1 tema':`Has hecho ${h} temas`}))}));
 }
 /* Agrupa en un solo aviso los temas de una misma tanda: espera cuatro minutos sin novedades. */

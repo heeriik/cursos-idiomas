@@ -13,7 +13,7 @@ Si quieres tenerla como una app más, pulsa **Instalar** y sigue los pasos. No e
 
 ## Preguntas frecuentes
 
-**¿Qué voy a aprender?** Portugués de Brasil hasta el nivel B2 y chino, con caracteres simplificados y pinyin, hasta el B1. Son 180 temas por curso; los de portugués se están terminando de añadir.
+**¿Qué voy a aprender?** Portugués de Brasil hasta el nivel B2 y chino, con caracteres simplificados y pinyin, hasta el B1. Son 180 temas por curso y los dos están completos.
 
 **¿Funciona sin internet?** Sí, con las lecciones que ya hayas abierto antes.
 
