@@ -19,6 +19,8 @@ Si quieres tenerla como una app más, pulsa **Instalar** y sigue los pasos. No e
 
 **¿Se guarda lo que llevo hecho?** Sí, en el aparato y el navegador que uses. Si cambias de móvil o borras los datos del navegador, empieza de cero.
 
+**¿Qué pasa si fallo una pregunta?** La app la guarda en **Repasar mis fallos** y te la vuelve a poner otros días hasta que la domines.
+
 **¿Puede haber errores?** Sí. Las lecciones las escribe Claude, una inteligencia artificial.
 
 <details>
