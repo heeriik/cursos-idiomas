@@ -122,7 +122,9 @@
     "ajudo"
    ],
    "r": [
-    "Se eu puder, te ajudo amanhã."
+    "Se eu puder, te ajudo amanhã.",
+    "Te ajudo amanhã se eu puder",
+    "Se eu puder amanhã te ajudo"
    ],
    "e": "Puder + presente."
   }

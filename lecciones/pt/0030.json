@@ -151,7 +151,8 @@
     "amanhã"
    ],
    "r": [
-    "Você pode me ajudar amanhã?"
+    "Você pode me ajudar amanhã?",
+    "Amanhã você pode me ajudar"
    ],
    "e": "Me, en medio."
   },
@@ -166,7 +167,8 @@
     "vamos"
    ],
    "r": [
-    "Estou com fome, vamos comer."
+    "Estou com fome, vamos comer.",
+    "Vamos comer, estou com fome"
    ],
    "e": "Estar com fome y vamos + infinitivo."
   }

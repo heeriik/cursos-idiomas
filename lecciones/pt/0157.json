@@ -122,7 +122,8 @@
     "ingresso"
    ],
    "r": [
-    "Não se pode entrar sem ingresso."
+    "Não se pode entrar sem ingresso.",
+    "Sem ingresso não se pode entrar"
    ],
    "e": "*Não* atrae el *se*."
   }

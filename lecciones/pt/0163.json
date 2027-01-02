@@ -122,7 +122,9 @@
     "locatário"
    ],
    "r": [
-    "É vedado ao locatário pintar as paredes."
+    "É vedado ao locatário pintar as paredes.",
+    "É vedado pintar as paredes ao locatário",
+    "Ao locatário é vedado pintar as paredes"
    ],
    "e": "*É vedado a* alguien + infinitivo."
   }

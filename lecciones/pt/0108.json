@@ -123,7 +123,8 @@
     "recado"
    ],
    "r": [
-    "Se ela já tiver saído, deixa um recado."
+    "Se ela já tiver saído, deixa um recado.",
+    "Deixa um recado se ela já tiver saído"
    ],
    "e": "Tiver + participio."
   }

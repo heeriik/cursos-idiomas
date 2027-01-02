@@ -143,7 +143,8 @@
     "hora"
    ],
    "r": [
-    "Levo uma hora para chegar ao trabalho."
+    "Levo uma hora para chegar ao trabalho.",
+    "Para chegar ao trabalho levo uma hora"
    ],
    "e": "Levar + tiempo + para: «tardar»."
   }
