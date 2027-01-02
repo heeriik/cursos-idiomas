@@ -129,6 +129,7 @@ main{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 72px}
   <a class="btn" id="volver" href="#pt">Todas las lecciones</a>
   <p class="meta" id="lm"></p>
   <div class="md" id="lb"></div>
+  <section id="lv" class="md"></section>
   <section id="lg" class="md"></section>
   <section id="lq" class="md"></section>
   <div class="pie"><button id="hecha" class="go">Marcar como hecha</button><a class="btn f" id="ant">Anterior</a><a class="btn" id="sig">Siguiente</a></div>
@@ -162,7 +163,7 @@ main{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 72px}
   <p>El curso está completo: tiene 180 temas y cada diez hay un repaso con test.</p>
   <ol>
    <li>Sigue los temas en orden, a tu ritmo.</li>
-   <li>Haz los ejercicios antes de abrir las soluciones y termina con «Ponte a prueba».</li>
+   <li>Después de leer, practica el vocabulario y la gramática del tema, y termina con «Ponte a prueba».</li>
    <li>Si fallas una pregunta, la página la guarda en «Repasar mis fallos» y te la vuelve a poner otros días hasta que la domines.</li>
    <li>Lee en voz alta todo lo que esté en portugués.</li>
    <li>No te saltes los repasos: son los temas 10, 20, 30 y así hasta el 180.</li>
@@ -305,10 +306,44 @@ function pregunta(x,i,clave,al){
   w.append(g,res)}
  return w;
 }
-function bloque(box,q,s,tit,intro){
+function bloque(box,q,s,tit,intro,cl=s){
  box.replaceChildren();if(!Array.isArray(q)||!q.length)return;const k=c,n=num,bien={},nota=el('p',{className:'nota'});nota.setAttribute('role','status');
  const cuenta=()=>{const h=Object.values(bien);nota.textContent=h.length?`${h.filter(Boolean).length} de ${q.length} bien a la primera${h.length<q.length?`; te quedan ${q.length-h.length}`:''}.`:''};
- box.append(el('h2',{textContent:tit}),...(intro?[el('p',{textContent:intro})]:[]),...q.map((x,i)=>pregunta(x,i,s+i,ok=>{bien[i]??=ok;cuenta();if(!ok)falla(k,n,s,x)})),nota);
+ box.append(el('h2',{textContent:tit}),...(intro?[el('p',{textContent:intro})]:[]),...q.map((x,i)=>pregunta(x,i,cl+i,ok=>{bien[i]??=ok;cuenta();if(!ok)falla(k,x.n||n,s,x)})),nota);
+}
+
+/* ---------- vocabulario ----------
+   Los ejercicios salen de la tabla «Vocabulario» de cada lección: siempre los mismos, para que el repaso de fallos los encuentre. */
+const azar=t=>{let h=2166136261;for(const x of t)h=Math.imul(h^x.codePointAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822507);return(h^h>>>13)>>>0};
+const baraja=(xs,sal,f)=>[...xs].sort((a,b)=>azar(sal+f(a))-azar(sal+f(b)));
+const sinArt=t=>t.replace(/(^|, )(os?|as?) (?=\S)/g,'$1'),sentidos=t=>pelada(t.replace(/\([^)]*\)/g,'').replace(/\b(el|la|los|las) /g,'')).split(/[;,]/).map(x=>x.trim());
+function escritas(k,w,s){
+ if(k==='zh'){const a=w.split(' / '),b=s.split(' / ');return[...new Set([...a,...b.flatMap(t=>{const q=t.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g,'').normalize('NFC');
+  return[t,t.replace(/\s/g,''),...[q,q.replace(/ü/g,'v'),q.replace(/ü/g,'u')].flatMap(y=>[y,y.replace(/\s/g,'')])]})])]}
+ const f=w.split(', '),par=f.length>1&&new Set(f.map(x=>pelada(sinArt(x)).slice(0,3))).size===1;
+ return[...new Set([w,...(par?f:[])].flatMap(x=>[x,sinArt(x)]))]}
+function vocab(k,d){
+ if(!d)return[];if(d.voc)return d.voc;const sec=('\n'+(d.md||'')).split(/\n(?=## )/).find(x=>/^## .*vocabulario/i.test(x));if(!sec)return d.voc=[];
+ const F=sec.split('\n').filter(l=>/^\|/.test(l)&&!/^\|[\s:|-]+$/.test(l)).slice(1).map(l=>l.replace(/^\||\|\s*$/g,'').split('|').map(x=>x.replace(/\*\*?|`/g,'').trim())).filter(x=>x[0]&&x[2]).map(([w,s,e])=>({w,s,e}));
+ const clase=x=>k==='zh'?x.w.length>2:/^(os?|as?) /.test(x.w)?1:/[aeiô]r$/.test(x.w)?2:3,sal=k+d.n;
+ const E=F.map(x=>{if(pelada(x.w)===pelada(x.e))return null;const mio=new Set(sentidos(x.e)),vis=new Set([norma(x.e)]);
+  const otros=baraja(F.filter(y=>y!==x&&!sentidos(y.e).some(t=>mio.has(t))),sal+x.w,y=>y.w).sort((a,b)=>(clase(a)!==clase(x))-(clase(b)!==clase(x))).filter(y=>!vis.has(norma(y.e))&&vis.add(norma(y.e))).slice(0,3);
+  if(otros.length<2)return null;const o=baraja([x,...otros],sal+x.w+'o',y=>y.w);
+  return{n:d.n,p:`¿Qué significa «${x.w}»?`,o:o.map(y=>y.e),r:o.indexOf(x),e:`${x.w} se pronuncia «${x.s}».`}});
+ const T=F.map(x=>{if(/…/.test(x.w))return null;const ig=F.filter(y=>norma(y.e)===norma(x.e)&&!/…/.test(y.w)),r=[...new Set([x,...ig].flatMap(y=>escritas(k,y.w,y.s)))],q=sinArt(x.w),h=(x.w.split(' / ')[0].match(/[\u3400-\u9fff]/g)||[]).length;
+  const pista=k==='zh'?`${h} ${h===1?'carácter':'caracteres'}, o su pinyin`:/, /.test(x.w)&&r.length<5&&!r.includes(x.w.split(', ')[0])?`${x.w.split(', ').length} palabras, con comas`:`empieza por «${q[0]}»`;
+  return{n:d.n,p:`¿Cómo se dice «${x.e}»? (${pista})`,r,e:`${x.w} se pronuncia «${x.s}».`}});
+ const ord=baraja(F.map((_,i)=>i),sal,i=>F[i].w),vis=new Set();
+ return d.voc=[0,1].flatMap(v=>ord.map((i,j)=>(j+v)%2?T[i]||(v?E[i]:null):E[i]||(v?T[i]:null))).filter(x=>x&&!vis.has(x.p)&&vis.add(x.p));
+}
+async function vocabulario(k,n,d,t){
+ const POR=8,box=$('lv');let L=vocab(k,d),tit='Practica el vocabulario',intro='Son las palabras de este tema. Si fallas una, se guarda en «Repasar mis fallos».';
+ if(!L.length&&n%10===0){const Q=(await Promise.all(Array.from({length:9},(_,i)=>leer(k,n-9+i).catch(()=>null)))).map(x=>vocab(k,x));if(t!==tic)return;
+  for(let i=0;L.length<40&&Q.some(q=>i<q.length);i++)for(const q of Q)if(q[i])L=[...L,q[i]];L=L.slice(0,40);intro=`Palabras mezcladas de los temas ${n-9} a ${n-1}. Si fallas una, se guarda en «Repasar mis fallos».`}
+ if(!L.length)return;const tot=Math.ceil(L.length/POR);
+ const pon=i=>{bloque(box,L.slice(i*POR,i*POR+POR),'v',tit,intro+(tot>1?` Tanda ${i+1} de ${tot}.`:''),`v${i}-`);
+  if(tot>1)box.append(el('button',{type:'button',className:'mas',textContent:i+1<tot?'Otras palabras':'Volver a la primera tanda',onclick(){if(i+1===tot)for(const a in ans)if(/^v\d/.test(a))delete ans[a];pon((i+1)%tot);box.scrollIntoView()}}))};
+ pon(0);
 }
 
 /* ---------- repaso de fallos ----------
@@ -324,7 +359,7 @@ async function repaso(){
  if(!L.length)return $('rp').textContent=pen?`Hoy no te toca repasar nada. ${pen===1?'Hay 1 pregunta guardada':`Hay ${pen} preguntas guardadas`} para los próximos días.`:'No tienes fallos guardados. Cuando falles una pregunta en una lección, aparecerá aquí.';
  $('rp').textContent='Preparando las preguntas…';if(!db)return;
  const out=[];for(const f of L){let d;try{d=await leer(k,f.n)}catch{continue}
-  const x=(f.s==='g'?d?.gram:d?.quiz)?.find(y=>y.p===f.p);if(x)out.push([f,x]);else if(d){const q=lf();delete q[[k,f.n,f.s,f.p].join('|')];gf(q)}}
+  const x=(f.s==='v'?vocab(k,d):f.s==='g'?d?.gram:d?.quiz)?.find(y=>y.p===f.p);if(x)out.push([f,x]);else if(d){const q=lf();delete q[[k,f.n,f.s,f.p].join('|')];gf(q)}}
  if(t!==tic)return;cabeza();
  $('rp').textContent=!out.length?'No se han podido cargar las preguntas. Prueba otra vez en un momento.':`${todos.length===1?'Te toca 1 pregunta':`Te tocan ${todos.length} preguntas`} hoy${todos.length>out.length?`. Van en tandas de ${L.length}`:''}. Si aciertas, volverá a salir a los 2 días y otra vez a los 7; después se quita.`;
  let hechas=0;box.replaceChildren(...out.map(([f,x],i)=>{let ya=false;const w=pregunta(x,i,'r'+i,ok=>{if(ya)return;ya=true;ok?acierta(k,f.n,f.s,x):falla(k,f.n,f.s,x);if(++hechas===out.length)$('rmas').hidden=!tocan(k).length});
@@ -332,13 +367,13 @@ async function repaso(){
 }
 $('rmas').onclick=()=>{ans={};repaso();scrollTo(0,0)};
 async function leccion(){
- const k=c,n=num,t=++tic;$('volver').href='#'+k;$('lb').replaceChildren();$('lg').replaceChildren();$('lq').replaceChildren();$('lm').textContent='Abriendo la lección…';pie();
+ const k=c,n=num,t=++tic;$('volver').href='#'+k;$('lb').replaceChildren();$('lv').replaceChildren();$('lg').replaceChildren();$('lq').replaceChildren();$('lm').textContent='Abriendo la lección…';pie();
  if(!db)return;let d;
  try{d=await leer(k,n)}catch{if(t===tic)$('lm').textContent='No se ha podido abrir la lección. Prueba otra vez en un momento.';return}
  if(t!==tic)return;if(!d){$('lm').textContent='Esta lección todavía no existe.';return}
  $('lm').textContent=[`Lección ${n}`,d.semana&&`semana ${d.semana}`,d.tipo,d.vuelta&&`vuelta ${d.vuelta} de 4`].filter(Boolean).join(', ');
  md($('lb'),/^\s*# /.test(d.md)?d.md:`# ${d.titulo}\n\n${d.md}`);
- bloque($('lg'),d.gram,'g','Ejercicios de gramática','Se corrigen solos. Si fallas uno, se guarda en «Repasar mis fallos».');bloque($('lq'),d.quiz,'q','Ponte a prueba');
+ vocabulario(k,n,d,t);bloque($('lg'),d.gram,'g','Ejercicios de gramática','Se corrigen solos. Si fallas uno, se guarda en «Repasar mis fallos».');bloque($('lq'),d.quiz,'q','Ponte a prueba');
 }
 function pie(){const u=S[c].ult?.n||0;$('ant').hidden=num<2;$('sig').hidden=num>=u;$('ant').href=`#${c}-${num-1}`;$('sig').href=`#${c}-${num+1}`;
  const h=hecha(c,num),b=$('hecha');b.textContent=h?'Hecha. Desmarcar':'Marcar como hecha';b.className=h?'':'go';b.disabled=!S[c].ok}
